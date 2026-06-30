@@ -9,6 +9,7 @@ const DATA_FILE = path.join(__dirname, 'submissions.json');
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static('public'));
 
 if (!fs.existsSync(DATA_FILE)) {
   fs.writeFileSync(DATA_FILE, JSON.stringify([], null, 2));
@@ -126,18 +127,20 @@ app.get('/', (req, res) => {
     .brand-section {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 1.2rem;
     }
 
     .brand-logo {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 42px;
-      height: 42px;
+      width: 70px;
+      height: 70px;
       background: var(--primary-light);
-      border-radius: 12px;
+      border-radius: 16px;
       color: var(--primary);
+      flex-shrink: 0;
+      box-shadow: 0 4px 15px rgba(239, 35, 60, 0.1);
     }
 
     .brand-titles h4 {
@@ -980,11 +983,7 @@ app.get('/', (req, res) => {
           <header className="header">
             <div className="brand-section">
               <div className="brand-logo">
-                <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-                  <circle cx="10" cy="11" r="4.5" fill="var(--primary)"/>
-                  <circle cx="22" cy="11" r="4.5" fill="var(--slate-800)"/>
-                  <path d="M5 24C5 19.5817 8.58172 16 13 16H19C23.4183 16 27 19.5817 27 24" stroke="var(--slate-800)" strokeWidth="3.5" strokeLinecap="round"/>
-                </svg>
+                <img src="/images/logo.jpeg" alt="GoExperts Logo" style={{width: '100%', height: '100%', objectFit: 'cover', borderRadius: '8px'}} />
               </div>
               <div className="brand-titles">
                 <h4>Go Experts</h4>
@@ -1084,16 +1083,6 @@ app.get('/', (req, res) => {
                         <h1 className="form-step-title">{activeStepData.title}</h1>
                         <p className="form-step-subtitle">{activeStepData.subtitle}</p>
                       </div>
-                    </div>
-
-                                       <div className="preview-card">
-                      <div className="preview-card-header">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{color: '#a5b4fc'}}>
-                          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                        </svg>
-                        <h5>Smart Match Preview</h5>
-                      </div>
-                      <p>Selections made here will power search, dashboard recommendations and AI matching.</p>
                     </div>
                   </div>
 
